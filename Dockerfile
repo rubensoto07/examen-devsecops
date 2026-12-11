@@ -8,11 +8,11 @@ ENV PYTHONUNBUFFERED=1
 COPY requirements.txt .
 
 RUN pip install --no-cache-dir -r requirements.txt \
-    && useradd --create-home appuser
+    && useradd --uid 10001 --create-home appuser
 
 COPY app.py .
 
-USER appuser
+USER 10001
 
 EXPOSE 8000
 
